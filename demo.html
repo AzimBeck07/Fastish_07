@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fastish — Demo Sahifa</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-family:'Inter',sans-serif;background:#0A0A0A;color:#fff}
+  body{overflow-x:hidden}
+
+  body::before{
+    content:'';
+    position:fixed;inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events:none;z-index:9999;opacity:.4;
+  }
+
+  .fade-up{opacity:0;transform:translateY(28px);transition:opacity .6s ease-out,transform .6s ease-out}
+  .fade-up.visible{opacity:1;transform:none}
+
+  #navbar{transition:background .3s,border-color .3s}
+  #navbar.scrolled{background:rgba(10,10,10,.85)!important;border-color:#222!important}
+
+  .hero-bg{
+    background:radial-gradient(ellipse 70% 50% at 50% -10%, rgba(249,115,22,.12) 0%, transparent 70%),
+              #0A0A0A;
+  }
+  .grid-bg{
+    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:40px 40px;
+    position:absolute;inset:0;
+  }
+
+  .card{background:#111111;border:1px solid #222;border-radius:12px}
+  .btn-primary{background:#F97316;color:#fff;border-radius:8px;font-weight:600;transition:background .2s,transform .1s}
+  .btn-primary:hover{background:#ea6a0c;transform:translateY(-1px)}
+  .btn-secondary{background:transparent;color:#F97316;border:1px solid #F97316;border-radius:8px;font-weight:600;transition:background .2s,color .2s}
+  .btn-secondary:hover{background:#F97316;color:#fff}
+
+  .status-dot{width:8px;height:8px;background:#F97316;border-radius:50%;animation:pulse-dot 2s infinite}
+  @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+
+  .stack-tag{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:4px;font-size:11px;color:#9CA3AF;padding:3px 10px;font-weight:500}
+
+  #mobile-menu{transition:max-height .3s ease,opacity .3s ease;overflow:hidden;max-height:0;opacity:0}
+  #mobile-menu.open{max-height:400px;opacity:1}
+
+  /* Timestamp item */
+  .ts-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:8px;transition:background .2s;cursor:pointer}
+  .ts-item:hover{background:#111}
+  .ts-badge{background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.2);border-radius:4px;padding:3px 8px;font-size:12px;font-weight:600;color:#F97316;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  /* Step number */
+  .step-num{width:40px;height:40px;border-radius:50%;background:#F97316;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0}
+
+  /* Tech stack grid */
+  .tech-item{background:#111;border:1px solid #1a1a1a;border-radius:10px;padding:18px 20px;display:flex;align-items:center;gap:14px}
+
+  /* Play button glow */
+  .play-btn{
+    width:80px;height:80px;border-radius:50%;
+    background:rgba(249,115,22,.12);
+    border:2px solid rgba(249,115,22,.4);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    transition:background .25s,box-shadow .25s,transform .2s;
+    box-shadow:0 0 0 0 rgba(249,115,22,.3);
+  }
+  .play-btn:hover{
+    background:rgba(249,115,22,.22);
+    box-shadow:0 0 32px rgba(249,115,22,.25);
+    transform:scale(1.06);
+  }
+
+  .glow-orange{box-shadow:0 0 40px rgba(249,115,22,.12)}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" style="position:sticky;top:0;z-index:100;border-bottom:1px solid transparent;backdrop-filter:blur(16px)">
+  <div style="max-width:1200px;margin:0 auto;padding:0 20px">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:64px">
+      <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:8px">
+        <div style="width:32px;height:32px;background:#F97316;border-radius:8px;display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.09 12.11a1 1 0 00.78 1.64H11l-1 8.25L19.91 11.89a1 1 0 00-.78-1.64H13L14 2z" fill="#fff"/></svg>
+        </div>
+        <span style="font-weight:700;font-size:20px;color:#fff">Fastish</span>
+      </a>
+
+      <div style="display:flex;align-items:center;gap:28px" class="hidden md:flex">
+        <a href="index.html#how-it-works" style="color:#9CA3AF;font-size:14px;font-weight:500;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9CA3AF'">Qanday ishlaydi</a>
+        <a href="index.html#mvp-features" style="color:#9CA3AF;font-size:14px;font-weight:500;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9CA3AF'">MVP</a>
+        <a href="index.html#roadmap" style="color:#9CA3AF;font-size:14px;font-weight:500;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9CA3AF'">Yo'l xaritasi</a>
+        <a href="index.html#team" style="color:#9CA3AF;font-size:14px;font-weight:500;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#9CA3AF'">Jamoa</a>
+        <a href="index.html#demo-preview" style="color:#F97316;font-size:14px;font-weight:600;text-decoration:none">Demo</a>
+        <a href="https://t.me/fastish_bot" target="_blank" class="btn-primary" style="padding:8px 18px;font-size:14px;text-decoration:none">MVPni sinab ko'ring</a>
+      </div>
+
+      <button id="hamburger" style="display:none;background:none;border:none;cursor:pointer;padding:4px" aria-label="Menyu">
+        <div style="width:24px;display:flex;flex-direction:column;gap:5px">
+          <span style="display:block;height:2px;background:#fff;border-radius:2px"></span>
+          <span style="display:block;height:2px;background:#fff;border-radius:2px"></span>
+          <span style="display:block;height:2px;background:#fff;border-radius:2px"></span>
+        </div>
+      </button>
+    </div>
+
+    <div id="mobile-menu">
+      <div style="border-top:1px solid #1a1a1a;padding:16px 0;display:flex;flex-direction:column;gap:4px">
+        <a href="index.html#how-it-works" class="mob-link" style="color:#9CA3AF;font-size:15px;font-weight:500;text-decoration:none;padding:10px 4px;display:block">Qanday ishlaydi</a>
+        <a href="index.html#mvp-features" class="mob-link" style="color:#9CA3AF;font-size:15px;font-weight:500;text-decoration:none;padding:10px 4px;display:block">MVP</a>
+        <a href="index.html#roadmap" class="mob-link" style="color:#9CA3AF;font-size:15px;font-weight:500;text-decoration:none;padding:10px 4px;display:block">Yo'l xaritasi</a>
+        <a href="index.html#team" class="mob-link" style="color:#9CA3AF;font-size:15px;font-weight:500;text-decoration:none;padding:10px 4px;display:block">Jamoa</a>
+        <a href="https://t.me/fastish_bot" target="_blank" class="btn-primary mob-link" style="padding:12px 18px;font-size:15px;text-decoration:none;text-align:center;margin-top:8px;display:block">MVPni sinab ko'ring</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Back link -->
+<div style="max-width:1200px;margin:0 auto;padding:20px 20px 0">
+  <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;color:#6B7280;font-size:14px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#6B7280'">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Asosiy sahifa
+  </a>
+</div>
+
+<!-- HERO -->
+<section class="hero-bg" style="position:relative;padding:80px 20px 60px;overflow:hidden">
+  <div class="grid-bg" style="opacity:.5"></div>
+  <div style="max-width:1200px;margin:0 auto;position:relative;z-index:1;text-align:center">
+    <!-- Badge -->
+    <div class="fade-up" style="display:inline-flex;align-items:center;gap:8px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.25);border-radius:100px;padding:6px 14px;margin-bottom:28px">
+      <div class="status-dot"></div>
+      <span style="font-size:13px;font-weight:600;color:#F97316">MVP v0.1 — Ishga tushirildi</span>
+    </div>
+
+    <h1 class="fade-up" style="font-size:clamp(32px,6vw,64px);font-weight:800;letter-spacing:-2px;line-height:1.1;margin-bottom:20px">
+      Fastish MVP <span style="color:#F97316">Demosi</span>
+    </h1>
+    <p class="fade-up" style="font-size:clamp(15px,2vw,18px);color:#9CA3AF;max-width:560px;margin:0 auto;line-height:1.7">
+      Ish beruvchi va ishchini real vaqtda bog'laydigan Telegram bot. Jonli MVP — hoziroq sinab ko'ring.
+    </p>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section style="padding:60px 20px 100px;max-width:1200px;margin:0 auto">
+
+  <!-- Video placeholder -->
+  <div class="fade-up card glow-orange" style="max-width:860px;margin:0 auto 40px;padding:0;overflow:hidden;border-radius:16px;border-color:rgba(249,115,22,.2)">
+    <div style="position:relative;padding-bottom:56.25%;background:#0A0A0A">
+      <video style="position:absolute;inset:0;width:100%;height:100%;" controls>
+        <source src="demo.mp4" type="video/mp4">
+        Kechirasiz, brauzeringiz videoni qo'llab-quvvatlamaydi.
+      </video>
+    </div>
+
+    <!-- Video bottom bar -->
+    <div style="padding:14px 24px;border-top:1px solid #1a1a1a;display:flex;align-items:center;justify-content:space-between;background:#0d0d0d">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="width:20px;height:20px;border-radius:50%;background:#F97316;display:flex;align-items:center;justify-content:center">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.09 12.11a1 1 0 00.78 1.64H11l-1 8.25L19.91 11.89a1 1 0 00-.78-1.64H13L14 2z" fill="#fff"/></svg>
+        </div>
+        <span style="font-size:13px;font-weight:600;color:#fff">Fastish</span>
+        <span style="color:#2a2a2a">·</span>
+        <span style="font-size:13px;color:#6B7280">MVP v0.1 Demo</span>
+      </div>
+      <span style="font-size:12px;color:#4b5563">~2 daqiqa</span>
+    </div>
+  </div>
+
+  <!-- Timestamps -->
+  <div class="fade-up card" style="max-width:860px;margin:0 auto;padding:8px">
+    <div style="padding:14px 18px;border-bottom:1px solid #1a1a1a">
+      <p style="font-size:13px;font-weight:600;color:#6B7280;letter-spacing:.08em;text-transform:uppercase">Video bo'limlari</p>
+    </div>
+    <div class="ts-item">
+      <span class="ts-badge">0:00</span>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:#fff">Ish e'lon qilish</div>
+        <div style="font-size:13px;color:#6B7280;margin-top:2px">Ish beruvchi yangi ish e'lonini bot orqali yaratadi</div>
+      </div>
+    </div>
+    <div class="ts-item" style="border-top:1px solid #0f0f0f">
+      <span class="ts-badge">0:45</span>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:#fff">Ariza topshirish</div>
+        <div style="font-size:13px;color:#6B7280;margin-top:2px">Ishchi ishni ko'radi va bir tezlik bilan ariza yuboradi</div>
+      </div>
+    </div>
+    <div class="ts-item" style="border-top:1px solid #0f0f0f">
+      <span class="ts-badge">1:20</span>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:#fff">Bog'lanish</div>
+        <div style="font-size:13px;color:#6B7280;margin-top:2px">Ikkala tomon Telegram orqali to'g'ridan-to'g'ri bog'lanadi</div>
+      </div>
+    </div>
+    <div class="ts-item" style="border-top:1px solid #0f0f0f">
+      <span class="ts-badge">1:55</span>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:#fff">Holatni kuzatish</div>
+        <div style="font-size:13px;color:#6B7280;margin-top:2px">Ish holati real vaqtda kuzatiladi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW THE MVP WORKS -->
+<section style="padding:80px 20px;border-top:1px solid #111">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="fade-up" style="text-align:center;margin-bottom:16px">
+      <span style="font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#F97316">Jarayon</span>
+    </div>
+    <h2 class="fade-up" style="text-align:center;font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-1px;margin-bottom:56px">MVP qanday ishlaydi</h2>
+
+    <div style="max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:0">
+      <!-- Step 1 -->
+      <div class="fade-up" style="display:flex;gap:24px;padding-bottom:40px;position:relative">
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="step-num">1</div>
+          <div style="width:2px;flex:1;background:linear-gradient(#F97316,rgba(249,115,22,.2));margin-top:12px"></div>
+        </div>
+        <div class="card" style="flex:1;padding:24px 28px;margin-bottom:0">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <span style="font-size:22px">📢</span>
+            <h3 style="font-size:17px;font-weight:700">Ish beruvchi e'lon qiladi</h3>
+          </div>
+          <p style="color:#9CA3AF;font-size:14px;line-height:1.7">Bot orqali ish tafsilotlarini yuboradi: sarlavha, joy, maosh, vaqt. Hamma narsa tizimli va aniq formatda.</p>
+          <!-- Mini illustration -->
+          <div style="margin-top:16px;background:#0d0d0d;border:1px solid #1a1a1a;border-radius:8px;padding:14px 16px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <div style="width:28px;height:28px;background:#2B5278;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px">🤖</div>
+              <span style="font-size:12px;font-weight:600;color:#9CA3AF">Fastish Bot</span>
+            </div>
+            <div style="background:#1a2e44;border-radius:8px;border-radius:4px 12px 12px 12px;padding:10px 14px;font-size:13px;color:#e2e8f0;line-height:1.6">
+              ✅ Ish e'loni qabul qilindi!<br/>
+              <span style="color:#94a3b8">📍 Joy: Yunusobod bozori<br/>💰 Maosh: 150 000 so'm<br/>⏰ Vaqt: Bugun 09:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="fade-up" style="display:flex;gap:24px;padding-bottom:40px;position:relative">
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="step-num">2</div>
+          <div style="width:2px;flex:1;background:linear-gradient(#F97316,rgba(249,115,22,.2));margin-top:12px"></div>
+        </div>
+        <div class="card" style="flex:1;padding:24px 28px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <span style="font-size:22px">⚡</span>
+            <h3 style="font-size:17px;font-weight:700">Ishchi ariza topshiradi</h3>
+          </div>
+          <p style="color:#9CA3AF;font-size:14px;line-height:1.7">Mavjud ishlarni ko'radi va bir tezlik bilan ariza yuboradi — hech qanday qo'shimcha qadam yo'q.</p>
+          <div style="margin-top:16px;background:#0d0d0d;border:1px solid #1a1a1a;border-radius:8px;padding:14px 16px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <div style="width:28px;height:28px;background:#2B5278;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px">🤖</div>
+              <span style="font-size:12px;font-weight:600;color:#9CA3AF">Fastish Bot</span>
+            </div>
+            <div style="background:#1a2e44;border-radius:4px 12px 12px 12px;padding:10px 14px;font-size:13px;color:#e2e8f0;line-height:1.6;margin-bottom:8px">
+              📋 Yangi ish: Yuk ko'taruvchi<br/>
+              <span style="color:#94a3b8">Yunusobod · 150 000 so'm · Bugun</span>
+            </div>
+            <div style="background:#1e3a1e;border-radius:12px 4px 12px 12px;padding:10px 14px;font-size:13px;color:#e2e8f0;text-align:right">
+              ✅ Ariza topshirdim
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="fade-up" style="display:flex;gap:24px">
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="step-num">3</div>
+        </div>
+        <div class="card" style="flex:1;padding:24px 28px;border-color:rgba(249,115,22,.2)">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+            <span style="font-size:22px">🤝</span>
+            <h3 style="font-size:17px;font-weight:700">Ular bog'lanadi</h3>
+          </div>
+          <p style="color:#9CA3AF;font-size:14px;line-height:1.7">Tanlangan ishchi ish beruvchi bilan to'g'ridan-to'g'ri Telegram orqali bog'lanadi — hech qanday vositachisiz.</p>
+          <div style="margin-top:16px;background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.15);border-radius:8px;padding:14px 16px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <div style="width:28px;height:28px;background:#2B5278;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px">🤖</div>
+              <span style="font-size:12px;font-weight:600;color:#9CA3AF">Fastish Bot</span>
+            </div>
+            <div style="background:#1a2e44;border-radius:4px 12px 12px 12px;padding:10px 14px;font-size:13px;color:#e2e8f0;line-height:1.6">
+              🎉 <strong>Tabriklaymiz!</strong> Siz tanlandi.<br/>
+              <span style="color:#F97316">Ish beruvchi: @employer_user</span><br/>
+              <span style="color:#94a3b8">To'g'ridan-to'g'ri bog'laning ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS MVP -->
+<section style="padding:100px 20px;border-top:1px solid #111">
+  <div style="max-width:560px;margin:0 auto;text-align:center">
+    <div class="fade-up" style="background:#111;border:1px solid rgba(249,115,22,.2);border-radius:20px;padding:48px 40px" id="cta-card">
+      <!-- Glowing top border effect -->
+      <div style="width:60px;height:60px;border-radius:50%;background:rgba(249,115,22,.1);border:2px solid rgba(249,115,22,.3);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:26px">🚀</div>
+
+      <h2 style="font-size:28px;font-weight:700;letter-spacing:-0.5px;margin-bottom:14px">MVPni sinab ko'ring</h2>
+      <p style="color:#9CA3AF;font-size:15px;line-height:1.7;margin-bottom:32px">Bot hozir faol. Quyidagi tugmani bosib Telegram botga o'ting va sinab ko'ring.</p>
+
+      <a href="https://t.me/fastish_bot" target="_blank" class="btn-primary" style="padding:16px 40px;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;border-radius:10px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21.43 4.37l-3.29 15.52c-.25 1.09-1.07 1.36-1.9.85l-5-3.69-2.28 2.19c-.25.25-.48.46-.98.46l.36-5.05 9.19-8.31c.39-.35-.09-.54-.6-.19L5.4 12.63l-4.91-1.54c-1.07-.34-1.09-1.07.22-1.58L20 3.06c.89-.33 1.67.22 1.43 1.31z" fill="currentColor"/></svg>
+        Telegram botni ochish ↗
+      </a>
+
+      <p style="color:#4b5563;font-size:12px;line-height:1.7;margin-top:20px">Bu MVP versiya — ba'zi funksiyalar hali to'liq ishlab chiqilmagan.<br/>Fikr-mulohazalaringiz bizga juda muhim.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section style="padding:80px 20px 100px;border-top:1px solid #111">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="fade-up" style="text-align:center;margin-bottom:16px">
+      <span style="font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#F97316">Texnologiyalar</span>
+    </div>
+    <h2 class="fade-up" style="text-align:center;font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-1px;margin-bottom:48px">Texnik stek</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:900px;margin:0 auto">
+      <div class="tech-item fade-up">
+        <div style="width:40px;height:40px;border-radius:8px;background:rgba(249,115,22,.1);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🐍</div>
+        <div>
+          <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin-bottom:3px">Backend</div>
+          <div style="font-size:15px;font-weight:700">Python 3.11</div>
+        </div>
+      </div>
+      <div class="tech-item fade-up">
+        <div style="width:40px;height:40px;border-radius:8px;background:rgba(37,99,235,.1);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🤖</div>
+        <div>
+          <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin-bottom:3px">Bot freymvork</div>
+          <div style="font-size:15px;font-weight:700">python-telegram-bot</div>
+        </div>
+      </div>
+      <div class="tech-item fade-up">
+        <div style="width:40px;height:40px;border-radius:8px;background:rgba(134,239,172,.08);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🚂</div>
+        <div>
+          <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin-bottom:3px">Hosting</div>
+          <div style="font-size:15px;font-weight:700">Railway</div>
+        </div>
+      </div>
+      <div class="tech-item fade-up">
+        <div style="width:40px;height:40px;border-radius:8px;background:rgba(59,130,246,.1);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🗄️</div>
+        <div>
+          <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin-bottom:3px">Ma'lumotlar bazasi</div>
+          <div style="font-size:15px;font-weight:700">PostgreSQL</div>
+        </div>
+      </div>
+      <div class="tech-item fade-up">
+        <div style="width:40px;height:40px;border-radius:8px;background:rgba(249,115,22,.1);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🏷️</div>
+        <div>
+          <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin-bottom:3px">Versiya</div>
+          <div style="font-size:15px;font-weight:700">MVP v0.1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid #111;padding:40px 20px">
+  <div style="max-width:1200px;margin:0 auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+      <a href="index.html" style="text-decoration:none;display:flex;align-items:center;gap:8px">
+        <div style="width:28px;height:28px;background:#F97316;border-radius:7px;display:flex;align-items:center;justify-content:center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M13 2L4.09 12.11a1 1 0 00.78 1.64H11l-1 8.25L19.91 11.89a1 1 0 00-.78-1.64H13L14 2z" fill="#fff"/></svg>
+        </div>
+        <span style="font-weight:700;font-size:18px;color:#fff">Fastish</span>
+      </a>
+      <span style="color:#6B7280;font-size:13px">Xakaton uchun yaratilgan loyiha</span>
+    </div>
+    <div style="height:1px;background:#1a1a1a;margin-bottom:24px"></div>
+    <p style="text-align:center;color:#4b5563;font-size:13px">© 2025 Fastish. Barcha huquqlar himoyalangan.</p>
+  </div>
+</footer>
+
+<script>
+// Intersection Observer fade-up
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Scroll navbar
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Hamburger
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+function checkMobile() {
+  hamburger.style.display = window.innerWidth < 768 ? 'block' : 'none';
+}
+checkMobile();
+window.addEventListener('resize', checkMobile);
+
+// CTA card hover glow
+const ctaCard = document.getElementById('cta-card');
+if (ctaCard) {
+  ctaCard.addEventListener('mouseenter', () => {
+    ctaCard.style.boxShadow = '0 0 60px rgba(249,115,22,.15)';
+    ctaCard.style.borderColor = 'rgba(249,115,22,.4)';
+  });
+  ctaCard.addEventListener('mouseleave', () => {
+    ctaCard.style.boxShadow = '';
+    ctaCard.style.borderColor = 'rgba(249,115,22,.2)';
+  });
+}
+</script>
+</body>
+</html>
